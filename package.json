@@ -1,0 +1,20 @@
+{
+  "name": "practica",
+  "version": "1.0.0",
+  "description": "asd",
+  "homepage": "https://github.com/jlmirandab/Practica-Funciones-Callback-y-Arrays#readme",
+  "bugs": {
+    "url": "https://github.com/jlmirandab/Practica-Funciones-Callback-y-Arrays/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jlmirandab/Practica-Funciones-Callback-y-Arrays.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "practica.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
