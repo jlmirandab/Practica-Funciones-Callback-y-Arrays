@@ -55,3 +55,164 @@ elegir que hacer con la función callback que le vas a pasar por agumento a la
 función validarIngreso)
 */
 
+
+//  EJERCICIO 01 – FUNCIONES
+
+// 1) Función que recibe dos parámetros y retorna un valor
+function sumarDos(a, b) {
+  return a + b;
+}
+console.log("1)", sumarDos(3, 7)); // 10
+
+// ─────────────────────────────────────────────────────────────
+// 2) calcularAreaCuadrado
+function calcularAreaCuadrado(lado) {
+  return lado * lado;
+}
+console.log("2)", calcularAreaCuadrado(5)); // 25
+
+// ─────────────────────────────────────────────────────────────
+// 3) Función por declaración (puede hacer lo que quieras)
+function saludar(nombre) {
+  return `¡Hola, ${nombre}! Bienvenido.`;
+}
+console.log("3)", saludar("Gustavo"));
+
+// ─────────────────────────────────────────────────────────────
+// 4) Función lambda por EXPRESIÓN llamada "autosuma"
+//    Recibe un array de números y retorna la suma usando forEach
+const autosuma = function (numeros) {
+  let total = 0;
+  numeros.forEach(function (n) {
+    total += n;
+  });
+  return total;
+};
+console.log("4)", autosuma([1, 2, 3, 4, 5])); // 15
+
+// ─────────────────────────────────────────────────────────────
+// 5) Arrow function que recibe nombre y año de nacimiento
+const calcularEdad = (nombre, anioNacimiento) => {
+  const anioActual = new Date().getFullYear();
+  const edad = anioActual - anioNacimiento;
+  return `Hola ${nombre} este año tenes o cumplis ${edad} años`;
+};
+console.log("5)", calcularEdad("Juan", 2000));
+
+
+// 6) Función lambda "inscribirAlumno"
+//    Recibe un array de alumnos y un nombre, agrega al final
+const inscribirAlumno = function (alumnos, nombre) {
+  alumnos.push(nombre);
+  return alumnos;
+};
+let listaAlumnos = ["Ana", "Pedro", "Lucía"];
+console.log("6)", inscribirAlumno(listaAlumnos, "Carlos"));
+
+
+// 7) Función "buscador"
+//    Recibe un array de nombres y un nombre a buscar
+function buscador(alumnos, nombre) {
+  const encontrado = alumnos.includes(nombre);
+  if (encontrado) {
+    return ` "${nombre}" fue encontrado en la lista.`;
+  } else {
+    return ` "${nombre}" no está en la lista.`;
+  }
+}
+console.log("7)", buscador(["Ana", "Pedro", "Lucía"], "Pedro"));
+console.log("7)", buscador(["Ana", "Pedro", "Lucía"], "Martín"));
+
+
+//  EJERCICIO 02 – CALLBACKS 
+
+// 1) Calculadora que recibe un array y una callback
+function Calculadora(numeros, callback) {
+  return callback(numeros);
+}
+
+// A) Suma de los elementos
+const sumaArray = (numeros) =>
+  numeros.reduce((acumulador, n) => acumulador + n, 0);
+
+// B) Resta de los elementos (resta el primero con todos los siguientes)
+const restaArray = (numeros) =>
+  numeros.reduce((acumulador, n) => acumulador - n);
+
+// C) Multiplicación de los elementos
+const multiplicaArray = (numeros) =>
+  numeros.reduce((acumulador, n) => acumulador * n, 1);
+
+console.log("1A) Suma:", Calculadora([10, 5, 3], sumaArray));       
+console.log("1B) Resta:", Calculadora([10, 5, 3], restaArray));     
+console.log("1C) Mult:", Calculadora([10, 5, 3], multiplicaArray)); 
+
+
+// 2) agregarSiEstaEntreCeroYDiez
+//    Valida un número: si está entre 0 y 10 lo agrega al inicio;
+//    si no, lanza un error.
+function agregarSiEstaEntreCeroYDiez(numero, array) {
+  if (numero >= 0 && numero <= 10) {
+    array.unshift(numero); 
+    return array;
+  } else {
+    throw new Error(
+      `Error: el número ${numero} es mayor o menor a lo establecido (0-10).`
+    );
+  }
+}
+
+try {
+  console.log("2)", agregarSiEstaEntreCeroYDiez(7, [3, 5]));  
+  console.log("2)", agregarSiEstaEntreCeroYDiez(15, [3, 5])); 
+} catch (e) {
+  console.error(e.message);
+}
+
+// 3) Versión que recibe un ARRAY de números y filtra los válidos
+function filtrarEntreCeroYDiez(numeros) {
+  const validos = [];
+  numeros.forEach(function (n) {
+    if (n >= 0 && n <= 10) {
+      validos.push(n);
+    }
+  });
+  return validos;
+}
+
+console.log("3)", filtrarEntreCeroYDiez([3, 15, 7, -2, 10, 0, 11]));
+
+
+// 4) Función creativa con tres parámetros y DOS callbacks
+//    Recibe un texto, lo transforma con callback1 y luego con callback2
+function transformarTexto(texto, callback1, callback2) {
+  const resultado1 = callback1(texto);
+  const resultado2 = callback2(resultado1);
+  return resultado2;
+}
+
+const aMayusculas = (str) => str.toUpperCase();
+const agregarSignos = (str) => `¡${str}!`;
+
+console.log(
+  "4)",
+  transformarTexto("hola mundo", aMayusculas, agregarSignos)
+); 
+
+// ─────────────────────────────────────────────────────────────
+// 5) validarIngreso
+//    Recibe una edad y una callback.
+//    Usa operador ternario para validar si es mayor de 18,
+//    y pasa el resultado como argumento a la callback.
+function validarIngreso(edad, callback) {
+  const mensaje =
+    edad >= 18
+      ? "Puede ingresar."
+      : "No puede ingresar, es menor de edad.";
+  callback(mensaje);
+}
+
+const mostrarMensaje = (resultado) => console.log("5)", resultado);
+
+validarIngreso(20, mostrarMensaje); 
+validarIngreso(15, mostrarMensaje); 
